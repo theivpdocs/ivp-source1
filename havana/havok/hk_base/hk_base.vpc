@@ -1,0 +1,67 @@
+//-----------------------------------------------------------------------------
+//	HK_BASE.VPC
+//
+//	Project Script
+//-----------------------------------------------------------------------------
+
+$macro SRCDIR		"..\..\..\.."
+$Macro OUTLIBDIR	"$SRCDIR\lib\common$PLATSUBDIR"
+
+$include "$SRCDIR\vpc_scripts\source_lib_base.vpc"
+
+// Common
+$Configuration
+{
+	$Compiler [$WINDOWS]
+	{	//  Language 
+		$EnableRunTimeTypeInfo			"No (/GR-)" 
+	}
+
+	$Compiler
+	{
+		$AdditionalIncludeDirectories	"$BASE;..\;" 
+		// ivp is ported to linux, just leverage that for the OSX build too
+		$PreprocessorDefinitions                "$BASE;LINUX;_LINUX" [$OSXALL]
+	}
+}
+
+$Configuration	"Debug"
+{
+}
+
+$Configuration	"Release"
+{
+	$Compiler [$WINDOWS]
+	{
+		$InlineFunctionExpansion	"Only __inline (/Ob1)" 
+	}
+}
+
+$Project "hk_base"
+{
+	$Folder	"memory"
+	{
+		$File	"memory\memory.cpp"
+		$File	"memory\memory.h"
+	}
+
+	$Folder	"array"
+	{
+		$File	"array\array.cpp"
+		$File	"array\array.h"
+		$File	"array\array.inl"
+		$File	"array\pre_allocated_array.h"
+	}
+
+	$Folder	"hash"
+	{
+		$File	"hash\hash.h"
+		$File	"hash\hash.inl"
+	}
+
+	$File	"base.h"
+	$File	"base_types.cpp"
+	$File	"base_types.h"
+	$File	"console.cpp"
+	$File	"console.h"
+}

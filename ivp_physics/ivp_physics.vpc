@@ -1,0 +1,275 @@
+//-----------------------------------------------------------------------------
+//	ivp_physics.VPC
+//
+//	Project Script
+//-----------------------------------------------------------------------------
+
+$macro SRCDIR		"..\.."
+$Macro OUTLIBDIR	"$SRCDIR\lib\common$PLATSUBDIR"
+
+$include "$SRCDIR\vpc_scripts\source_lib_base.vpc"
+
+// Common
+$Configuration
+{
+	$Compiler
+	{
+		$AdditionalIncludeDirectories	"$BASE;..\ivp_collision;..\ivp_controller;..\ivp_intern;..\ivp_physics;..\ivp_surface_manager;..\ivp_utility"
+
+	}
+	$Compiler [$WINDOWS || $OSXALL]
+	{
+		// Language
+		$EnableRunTimeTypeInfo			"No (/GR-)"
+		$PreprocessorDefinitions		"$BASE;LINUX;_LINUX" [$OSXALL]
+	}
+}
+
+$Project "ivp_physics"
+{
+	$Folder	"ivp_collision"
+	{
+		$File	"..\ivp_collision\ivp_3d_solver.cxx"
+		$File	"..\ivp_collision\ivp_3d_solver.hxx"
+		$File	"..\ivp_collision\ivp_cache_ledge_point.hxx"
+		$File	"..\ivp_collision\ivp_clustering_longrange.cxx"
+		$File	"..\ivp_collision\ivp_clustering_longrange.hxx"
+		$File	"..\ivp_collision\ivp_clustering_lrange_hash.cxx"
+		$File	"..\ivp_collision\ivp_clustering_lrange_hash.hxx"
+		$File	"..\ivp_collision\ivp_clustering_visual_hash.cxx"
+		$File	"..\ivp_collision\ivp_clustering_visual_hash.hxx"
+		$File	"..\ivp_collision\ivp_clustering_visualizer.cxx"
+		$File	"..\ivp_collision\ivp_clustering_visualizer.hxx"
+		$File	"..\ivp_collision\ivp_coll_del_root_mindist.cxx"
+		$File	"..\ivp_collision\ivp_collision.hxx"
+		$File	"..\ivp_collision\ivp_collision_filter.cxx"
+		$File	"..\ivp_collision\ivp_collision_filter.hxx"
+		$File	"..\ivp_collision\ivp_compact_ledge.cxx"
+		$File	"..\ivp_collision\ivp_compact_ledge.hxx"
+		$File	"..\ivp_collision\ivp_compact_ledge_solver.cxx"
+		$File	"..\ivp_collision\ivp_compact_ledge_solver.hxx"
+		$File	"..\ivp_collision\ivp_i_collision_vhash.cxx"
+		$File	"..\ivp_collision\ivp_i_collision_vhash.hxx"
+		$File	"..\ivp_collision\ivp_listener_collision.hxx"
+		$File	"..\ivp_collision\ivp_mindist.cxx"
+		$File	"..\ivp_collision\ivp_mindist.hxx"
+		$File	"..\ivp_collision\ivp_mindist_debug.cxx"
+		$File	"..\ivp_collision\ivp_mindist_event.cxx"
+		$File	"..\ivp_collision\ivp_mindist_event.hxx"
+		$File	"..\ivp_collision\ivp_mindist_intern.hxx"
+		$File	"..\ivp_collision\ivp_mindist_macros.hxx"
+		$File	"..\ivp_collision\ivp_mindist_mcases.cxx"
+		$File	"..\ivp_collision\ivp_mindist_minimize.cxx"
+		$File	"..\ivp_collision\ivp_mindist_minimize.hxx"
+		$File	"..\ivp_collision\ivp_mindist_recursive.cxx"
+		$File	"..\ivp_collision\ivp_oo_watcher.cxx"
+		$File	"..\ivp_collision\ivp_range_manager.cxx"
+		$File	"..\ivp_collision\ivp_range_manager.hxx"
+		$File	"..\ivp_collision\ivp_ray_solver.cxx"
+		$File	"..\ivp_collision\ivp_ray_solver.hxx"
+		$File	"..\ivp_collision\ivp_universe_manager.hxx"
+	}
+
+	$Folder	"ivp_controller"
+	{
+		$File	"..\ivp_controller\ivp_actuator.cxx"
+		$File	"..\ivp_controller\ivp_actuator.hxx"
+		$File	"..\ivp_controller\ivp_actuator_info.hxx"
+		$File	"..\ivp_controller\ivp_actuator_spring.cxx"
+		$File	"..\ivp_controller\ivp_actuator_spring.hxx"
+		$File	"..\ivp_controller\ivp_attacher_to_cores.hxx"
+		$File	"..\ivp_controller\ivp_buoyancy_solver.cxx"
+		$File	"..\ivp_controller\ivp_buoyancy_solver.hxx"
+		$File	"..\ivp_controller\ivp_car_system.cxx"
+		$File	"..\ivp_controller\ivp_car_system.hxx"
+		$File	"..\ivp_controller\ivp_constraint.cxx"
+		$File	"..\ivp_controller\ivp_constraint.hxx"
+		$File	"..\ivp_controller\ivp_constraint_car.cxx"
+		$File	"..\ivp_controller\ivp_constraint_car.hxx"
+		$File	"..\ivp_controller\ivp_constraint_fixed_keyed.cxx"
+		$File	"..\ivp_controller\ivp_constraint_fixed_keyed.hxx"
+		$File	"..\ivp_controller\ivp_constraint_local.cxx"
+		$File	"..\ivp_controller\ivp_constraint_local.hxx"
+		$File	"..\ivp_controller\ivp_constraint_types.hxx"
+		$File	"..\ivp_controller\ivp_controller.hxx"
+		$File	"..\ivp_controller\ivp_controller_buoyancy.cxx"
+		$File	"..\ivp_controller\ivp_controller_buoyancy.hxx"
+		$File	"..\ivp_controller\ivp_controller_floating.cxx"
+		$File	"..\ivp_controller\ivp_controller_floating.hxx"
+		$File	"..\ivp_controller\ivp_controller_golem.hxx"
+		$File	"..\ivp_controller\ivp_controller_motion.cxx"
+		$File	"..\ivp_controller\ivp_controller_motion.hxx"
+		$File	"..\ivp_controller\ivp_controller_raycast_car.cxx"
+		$File	"..\ivp_controller\ivp_controller_raycast_car.hxx"
+		$File	"..\ivp_controller\ivp_controller_stiff_spring.cxx"
+		$File	"..\ivp_controller\ivp_controller_stiff_spring.hxx"
+		$File	"..\ivp_controller\ivp_controller_world_frict.cxx"
+		$File	"..\ivp_controller\ivp_controller_world_frict.hxx"
+		$File	"..\ivp_controller\ivp_forcefield.cxx"
+		$File	"..\ivp_controller\ivp_forcefield.hxx"
+		$File	"..\ivp_controller\ivp_multidimensional_interp.cxx"
+		$File	"..\ivp_controller\ivp_multidimensional_interp.hxx"
+		$File	"..\ivp_controller\ivp_template_constraint.cxx"
+		$File	"..\ivp_controller\ivp_template_constraint.hxx"
+	}
+
+	$Folder	"ivp_intern"
+	{
+		$File	"..\ivp_intern\ivp_ball.cxx"
+		$File	"..\ivp_intern\ivp_calc_next_psi_solver.cxx"
+		$File	"..\ivp_intern\ivp_calc_next_psi_solver.hxx"
+		$File	"..\ivp_intern\ivp_controller_phantom.cxx"
+		$File	"..\ivp_intern\ivp_core.cxx"
+		$File	"..\ivp_intern\ivp_environment.cxx"
+		$File	"..\ivp_intern\ivp_friction.cxx"
+		$File	"..\ivp_intern\ivp_friction.hxx"
+		$File	"..\ivp_intern\ivp_friction_gaps.cxx"
+		$File	"..\ivp_intern\ivp_friction_solver.hxx"
+		$File	"..\ivp_intern\ivp_great_matrix.cxx"
+		$File	"..\ivp_intern\ivp_hull_manager.cxx"
+		$File	"..\ivp_intern\ivp_hull_manager_macros.hxx"
+		$File	"..\ivp_intern\ivp_i_controller_vhash.hxx"
+		$File	"..\ivp_intern\ivp_i_friction_hash.cxx"
+		$File	"..\ivp_intern\ivp_i_friction_hash.hxx"
+		$File	"..\ivp_intern\ivp_i_object_vhash.cxx"
+		$File	"..\ivp_intern\ivp_i_object_vhash.hxx"
+		$File	"..\ivp_intern\ivp_impact.cxx"
+		$File	"..\ivp_intern\ivp_impact.hxx"
+		$File	"..\ivp_intern\ivp_merge_core.cxx"
+		$File	"..\ivp_intern\ivp_merge_core.hxx"
+		$File	"..\ivp_intern\ivp_mindist_friction.cxx"
+		$File	"..\ivp_intern\ivp_object.cxx"
+		$File	"..\ivp_intern\ivp_object_attach.cxx"
+
+		$File	"..\ivp_intern\ivp_physic.cxx" [!$WINDOWS]
+
+		$File	"..\ivp_intern\ivp_physic.cxx" [$WINDOWS]
+		{
+			$Configuration
+			{
+				$Compiler
+				{
+					$Create/UsePrecompiledHeader	"Create Precompiled Header (/Yc)"
+					$Create/UsePCHThroughFile		"ivp_physics.hxx"
+				}
+			}
+		}
+
+		$File	"..\ivp_intern\ivp_physic_private.cxx"
+		$File	"..\ivp_intern\ivp_physic_private.hxx"
+		$File	"..\ivp_intern\ivp_polygon.cxx"
+		$File	"..\ivp_intern\ivp_sim_unit.cxx"
+		$File	"..\ivp_intern\ivp_sim_unit.hxx"
+		$File	"..\ivp_intern\ivp_solver_core_reaction.cxx"
+		$File	"..\ivp_intern\ivp_time.cxx"
+	}
+
+	$Folder	"ivp_physics"
+	{
+		$File	"..\ivp_physics\ive_graphics.hxx"
+		$File	"..\ivp_physics\ivp_anomaly_manager.cxx"
+		$File	"..\ivp_physics\ivp_anomaly_manager.hxx"
+		$File	"..\ivp_physics\ivp_authenticity.hxx"
+		$File	"..\ivp_physics\ivp_ball.hxx"
+		$File	"..\ivp_physics\ivp_betterdebugmanager.cxx"
+		$File	"..\ivp_physics\ivp_betterdebugmanager.hxx"
+		$File	"..\ivp_physics\ivp_betterstatisticsmanager.cxx"
+		$File	"..\ivp_physics\ivp_betterstatisticsmanager.hxx"
+		$File	"..\ivp_physics\ivp_cache_object.cxx"
+		$File	"..\ivp_physics\ivp_cache_object.hxx"
+		$File	"..\ivp_physics\ivp_contact_situation.hxx"
+		$File	"..\ivp_physics\ivp_core.hxx"
+		$File	"..\ivp_physics\ivp_core_macros.hxx"
+		$File	"..\ivp_physics\ivp_debug.hxx"
+		$File	"..\ivp_physics\ivp_debug_manager.hxx"
+		$File	"..\ivp_physics\ivp_environment.hxx"
+		$File	"..\ivp_physics\ivp_great_matrix.hxx"
+		$File	"..\ivp_physics\ivp_hull_manager.hxx"
+		$File	"..\ivp_physics\ivp_liquid_surface_descript.cxx"
+		$File	"..\ivp_physics\ivp_liquid_surface_descript.hxx"
+		$File	"..\ivp_physics\ivp_listener_hull.hxx"
+		$File	"..\ivp_physics\ivp_listener_object.hxx"
+		$File	"..\ivp_physics\ivp_listener_psi.hxx"
+		$File	"..\ivp_physics\ivp_material.cxx"
+		$File	"..\ivp_physics\ivp_material.hxx"
+		$File	"..\ivp_physics\ivp_object.hxx"
+		$File	"..\ivp_physics\ivp_object_attach.hxx"
+		$File	"..\ivp_physics\ivp_performancecounter.cxx"
+		$File	"..\ivp_physics\ivp_performancecounter.hxx"
+		$File	"..\ivp_physics\ivp_phantom.hxx"
+		$File	"..\ivp_physics\ivp_physics.hxx"
+		$File	"..\ivp_physics\ivp_polygon.hxx"
+		$File	"..\ivp_physics\ivp_radar.hxx"
+		$File	"..\ivp_physics\ivp_radar_appl.hxx"
+		$File	"..\ivp_physics\ivp_real_object.hxx"
+		$File	"..\ivp_physics\ivp_solver_core_reaction.hxx"
+		$File	"..\ivp_physics\ivp_stat_manager_cback_con.cxx"
+		$File	"..\ivp_physics\ivp_stat_manager_cback_con.hxx"
+		$File	"..\ivp_physics\ivp_surface_manager.cxx"
+		$File	"..\ivp_physics\ivp_surface_manager.hxx"
+		$File	"..\ivp_physics\ivp_templates.cxx"
+		$File	"..\ivp_physics\ivp_templates.hxx"
+		$File	"..\ivp_physics\ivp_time.hxx"
+		$File	"..\ivp_physics\ivp_time_event.hxx"
+	}
+
+	$Folder	"IVP_SURFACEMANAGER"
+	{
+		$File	"..\ivp_surface_manager\ivp_compact_grid.hxx"
+		$File	"..\ivp_surface_manager\ivp_compact_surface.cxx"
+		$File	"..\ivp_surface_manager\ivp_compact_surface.hxx"
+		$File	"..\ivp_surface_manager\ivp_gridbuild_array.cxx"
+		$File	"..\ivp_surface_manager\ivp_gridbuild_array.hxx"
+		$File	"..\ivp_surface_manager\ivp_surman_grid.cxx"
+		$File	"..\ivp_surface_manager\ivp_surman_grid.hxx"
+		$File	"..\ivp_surface_manager\ivp_surman_polygon.cxx"
+		$File	"..\ivp_surface_manager\ivp_surman_polygon.hxx"
+	}
+
+	$Folder	"ivp_utility"
+	{
+		$File	"..\ivp_utility\ivu_active_value.cxx"
+		$File	"..\ivp_utility\ivu_active_value.hxx"
+		$File	"..\ivp_utility\ivu_active_value_hash.hxx"
+		$File	"..\ivp_utility\ivu_bigvector.cxx"
+		$File	"..\ivp_utility\ivu_bigvector.hxx"
+		$File	"..\ivp_utility\ivu_diff_hash.hxx"
+		$File	"..\ivp_utility\ivu_float.hxx"
+		$File	"..\ivp_utility\ivu_fvector.hxx"
+		$File	"..\ivp_utility\ivu_geometry.cxx"
+		$File	"..\ivp_utility\ivu_geometry.hxx"
+		$File	"..\ivp_utility\ivu_hash.cxx"
+		$File	"..\ivp_utility\ivu_hash.hxx"
+		$File	"..\ivp_utility\ivu_linear.cxx"
+		$File	"..\ivp_utility\ivu_linear.hxx"
+		$File	"..\ivp_utility\ivu_linear_double.hxx"
+		$File	"..\ivp_utility\ivu_linear_macros.hxx"
+		$File	"..\ivp_utility\ivu_linear_piii.hxx"
+		$File	"..\ivp_utility\ivu_linear_ps2.hxx"
+		$File	"..\ivp_utility\ivu_linear_software.hxx"
+		$File	"..\ivp_utility\ivu_linear_willamette.hxx"
+		$File	"..\ivp_utility\ivu_list.hxx"
+		$File	"..\ivp_utility\ivu_mapping.hxx"
+		$File	"..\ivp_utility\ivu_matrix_macros.hxx"
+		$File	"..\ivp_utility\ivu_memory.cxx"
+		$File	"..\ivp_utility\ivu_memory.hxx"
+		$File	"..\ivp_utility\ivu_min_hash.cxx"
+		$File	"..\ivp_utility\ivu_min_hash.hxx"
+		$File	"..\ivp_utility\ivu_min_list.cxx"
+		$File	"..\ivp_utility\ivu_min_list.hxx"
+		$File	"..\ivp_utility\ivu_miniprofiler.h"
+		$File	"..\ivp_utility\ivu_os_dep.cxx"
+		$File	"..\ivp_utility\ivu_ps2.hxx"
+		$File	"..\ivp_utility\ivu_quat.cxx"
+		$File	"..\ivp_utility\ivu_quat.hxx"
+		$File	"..\ivp_utility\ivu_set.hxx"
+		$File	"..\ivp_utility\ivu_string.cxx"
+		$File	"..\ivp_utility\ivu_string.hxx"
+		$File	"..\ivp_utility\ivu_string_hash.hxx"
+		$File	"..\ivp_utility\ivu_types.hxx"
+		$File	"..\ivp_utility\ivu_vector.cxx"
+		$File	"..\ivp_utility\ivu_vector.hxx"
+		$File	"..\ivp_utility\ivu_vhash.cxx"
+		$File	"..\ivp_utility\ivu_vhash.hxx"
+	}
+}

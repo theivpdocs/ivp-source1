@@ -1,0 +1,167 @@
+//-----------------------------------------------------------------------------
+//	HAVANA_CONSTRAINTS.VPC
+//
+//	Project Script
+//-----------------------------------------------------------------------------
+
+$macro SRCDIR		"..\.."
+$Macro OUTLIBDIR	"$SRCDIR\lib\common$PLATSUBDIR"
+
+$include "$SRCDIR\vpc_scripts\source_lib_base.vpc"
+
+// Common
+$Configuration
+{
+	$Compiler
+	{
+		$AdditionalIncludeDirectories	"$BASE;..\ivp_collision;..\ivp_controller;..\ivp_intern;..\ivp_physics;..\ivp_surface_manager;..\ivp_utility;havok"
+		$PreprocessorDefinitions		"$BASE;IVP_VERSION_SDK;HAVANA_CONSTRAINTS"
+		// ivp is ported to linux, just leverage that for the OSX build too
+		$PreprocessorDefinitions                "$BASE;LINUX;_LINUX" [$OSXALL]
+	}
+	$Compiler [$WINDOWS]
+	{
+		// Language
+		$EnableRunTimeTypeInfo			"No (/GR-)" 
+	}
+	$Compiler [$OSXALL]
+	{
+		$OptimizerLevel				"$(OptimizerLevel_CompilerSpecific)"
+	}
+
+}
+
+$Configuration	"Release"
+{
+	$Compiler [$WINDOWS]
+	{
+		$InlineFunctionExpansion	"Only __inline (/Ob1)" 	
+	}
+}
+
+$Project "havana_constraints"
+{
+	$Folder	"hk_physics (havana)"
+	{
+		$Folder	"core"
+		{
+			$Folder	"vm_query_builder"
+			{
+				$File	"havok\hk_physics\core\vm_query_builder\mass_relative_vector3.h"
+				$File	"havok\hk_physics\core\vm_query_builder\vm_query_builder.h"
+			}
+		}
+
+		$Folder	"constraint"
+		{
+			$File	"havok\hk_physics\constraint\constraint.cpp"
+			$File	"havok\hk_physics\constraint\constraint.h"
+			$File	"havok\hk_physics\constraint\constraint_bp.h"
+			$File	"havok\hk_physics\constraint\constraint_limit.h"
+
+			$Folder	"ball_socket"
+			{
+				$File	"havok\hk_physics\constraint\ball_socket\ball_socket_bp.h"
+				$File	"havok\hk_physics\constraint\ball_socket\ball_socket_constraint.cpp"
+				$File	"havok\hk_physics\constraint\ball_socket\ball_socket_constraint.h"
+			}
+
+			$Folder	"limited_ball_socket"
+			{
+				$File	"havok\hk_physics\constraint\limited_ball_socket\limited_ball_socket_bp.h"
+				$File	"havok\hk_physics\constraint\limited_ball_socket\limited_ball_socket_constraint.cpp"
+				$File	"havok\hk_physics\constraint\limited_ball_socket\limited_ball_socket_constraint.h"
+			}
+
+			$Folder	"ragdoll"
+			{
+				$File	"havok\hk_physics\constraint\ragdoll\ragdoll_constraint.cpp"
+				$File	"havok\hk_physics\constraint\ragdoll\ragdoll_constraint.h"
+				$File	"havok\hk_physics\constraint\ragdoll\ragdoll_constraint_bp.h"
+				$File	"havok\hk_physics\constraint\ragdoll\ragdoll_constraint_bp_builder.cpp"
+				$File	"havok\hk_physics\constraint\ragdoll\ragdoll_constraint_bp_builder.h"
+			}
+
+			$Folder	"local_constraint_system"
+			{
+				$File	"havok\hk_physics\constraint\local_constraint_system\local_constraint_system.h"
+				$File	"havok\hk_physics\constraint\local_constraint_system\local_constraint_system_bp.h"
+			}
+
+			$Folder	"util"
+			{
+				$File	"havok\hk_physics\constraint\util\constraint_limit_util.h"
+			}
+
+			$Folder	"hinge"
+			{
+				$File	"havok\hk_physics\constraint\hinge\hinge_bp.h"
+				$File	"havok\hk_physics\constraint\hinge\hinge_bp_builder.cpp"
+				$File	"havok\hk_physics\constraint\hinge\hinge_bp_builder.h"
+				$File	"havok\hk_physics\constraint\hinge\hinge_constraint.cpp"
+				$File	"havok\hk_physics\constraint\hinge\hinge_constraint.h"
+			}
+
+			$Folder	"breakable_constraint"
+			{
+				$File	"havok\hk_physics\constraint\breakable_constraint\breakable_constraint.cpp"
+				$File	"havok\hk_physics\constraint\breakable_constraint\breakable_constraint.h"
+				$File	"havok\hk_physics\constraint\breakable_constraint\breakable_constraint_bp.h"
+			}
+
+			$Folder	"fixed"
+			{
+				$File	"havok\hk_physics\constraint\fixed\fixed_bp.h"
+				$File	"havok\hk_physics\constraint\fixed\fixed_constraint.cpp"
+				$File	"havok\hk_physics\constraint\fixed\fixed_constraint.h"
+			}
+
+			$Folder	"prismatic"
+			{
+				$File	"havok\hk_physics\constraint\prismatic\prismatic_bp.h"
+				$File	"havok\hk_physics\constraint\prismatic\prismatic_constraint.cpp"
+				$File	"havok\hk_physics\constraint\prismatic\prismatic_constraint.h"
+			}
+
+			$Folder	"pulley"
+			{
+				$File	"havok\hk_physics\constraint\pulley\pulley_bp.h"
+				$File	"havok\hk_physics\constraint\pulley\pulley_constraint.cpp"
+				$File	"havok\hk_physics\constraint\pulley\pulley_constraint.h"
+			}
+
+			$Folder	"stiff_spring"
+			{
+				$File	"havok\hk_physics\constraint\stiff_spring\stiff_spring_bp.h"
+				$File	"havok\hk_physics\constraint\stiff_spring\stiff_spring_constraint.cpp"
+				$File	"havok\hk_physics\constraint\stiff_spring\stiff_spring_constraint.h"
+			}
+		}
+	}
+
+	$Folder	"hk_physics (ipion)"
+	{
+		$File	"..\ivp_physics\hk_physics\physics.h"
+
+		$Folder	"simunit"
+		{
+			$File	"..\ivp_physics\hk_physics\simunit\psi_info.h"
+		}
+
+		$Folder	"Havana LCS"
+		{
+			$File	"..\ivp_physics\hk_physics\constraint\local_constraint_system\local_constraint_system.cpp"
+			$File	"..\ivp_physics\hk_physics\constraint\local_constraint_system\local_constraint_system.h"
+		}
+
+		$Folder	"IVP/HK Core bridge"
+		{
+			$File	"..\ivp_physics\hk_physics\core\rigid_body_core.cpp"
+		}
+
+		$Folder	"effector bridge"
+		{
+			$File	"..\ivp_physics\hk_physics\effector\rigid_body_binary_effector.cpp"
+		}
+	}
+}

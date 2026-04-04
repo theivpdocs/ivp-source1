@@ -1,0 +1,125 @@
+//-----------------------------------------------------------------------------
+//	IVP_COMPACTBUILDER.VPC
+//
+//	Project Script
+//-----------------------------------------------------------------------------
+
+$macro SRCDIR		"..\.."
+$Macro OUTLIBDIR	"$SRCDIR\lib\common$PLATSUBDIR"
+
+$include "$SRCDIR\vpc_scripts\source_lib_base.vpc"
+
+// Common
+$Configuration
+{
+	$Compiler
+	{
+		$AdditionalIncludeDirectories	"$BASE;..\ivp_surface_manager;..\ivp_physics;..\ivp_compact_builder;..\ivp_utility;..\ivp_collision"
+		// ivp is ported to linux, just leverage that for the OSX build too
+		$PreprocessorDefinitions                "$BASE;LINUX;_LINUX" [$OSXALL]
+	}
+	$Compiler [$WINDOWS]
+	{
+		// Language
+		$EnableRunTimeTypeInfo			"No (/GR-)" 
+	}
+}
+
+$Configuration	"Debug"
+{
+	$Compiler
+	{
+		$PreprocessorDefinitions "$BASE;DEBUG"
+	}
+}
+
+$Configuration	"Release"
+{
+	$Compiler
+	{
+		$PreprocessorDefinitions "$BASE;NDEBUG"
+	}
+	$Compiler [$WINDOWS]
+	{
+		$InlineFunctionExpansion	"Only __inline (/Ob1)"	
+	}
+}
+
+$Project "ivp_compactbuilder"
+{
+	$Folder	"ivp_compact_builder"
+	{
+		$File	"ivp_compact_ledge_gen.cxx"
+		{			
+			$Configuration 
+			{
+				$Compiler [$WINDOWS]
+				{
+					$Create/UsePrecompiledHeader	"Create Precompiled Header (/Yc)"
+					$Create/UsePCHThroughFile		"ivp_physics.hxx"
+				}
+			}
+		}
+
+		$File	"ivp_compact_ledge_gen.hxx"
+		$File	"ivp_compact_modify.cxx"
+		$File	"ivp_compact_modify.hxx"
+		$File	"ivp_compact_recursive.cxx"
+		$File	"ivp_compact_recursive.hxx"
+		$File	"ivp_convex_decompositor.cxx"
+		$File	"ivp_convex_decompositor.hxx"
+		$File	"ivp_halfspacesoup.cxx"
+		$File	"ivp_halfspacesoup.hxx"
+		$File	"ivp_i_fpoint_vhash.cxx"
+		$File	"ivp_i_fpoint_vhash.hxx"
+		$File	"ivp_i_point_vhash.cxx"
+		$File	"ivp_i_point_vhash.hxx"
+		$File	"ivp_object_polygon_tetra.cxx"
+		$File	"ivp_object_polygon_tetra.hxx"
+		$File	"ivp_rot_inertia_solver.cxx"
+		$File	"ivp_rot_inertia_solver.hxx"
+		$File	"ivp_surbuild_halfspacesoup.cxx"
+		$File	"ivp_surbuild_halfspacesoup.hxx"
+		$File	"ivp_surbuild_ledge_soup.cxx"
+		$File	"ivp_surbuild_ledge_soup.hxx"
+		$File	"ivp_surbuild_pointsoup.cxx"
+		$File	"ivp_surbuild_pointsoup.hxx"
+		$File	"ivp_surbuild_polygon_convex.cxx"
+		$File	"ivp_surbuild_polygon_convex.hxx"
+		$File	"ivp_surbuild_polyhdrn_cncv.cxx"
+		$File	"ivp_surbuild_polyhdrn_cncv.hxx"
+		$File	"ivp_templates_intern.cxx"
+		$File	"ivp_templates_intern.hxx"
+		$File	"ivp_tetra_intrude.cxx"
+		$File	"ivp_tetra_intrude.hxx"
+		$File	"ivp_triangle_gen.hxx"
+		$File	"ivv_cluster_min_hash.cxx"
+		$File	"ivv_cluster_min_hash.hxx"
+	}
+
+	$Folder	"IVP_QHULL"
+	{
+		$File	"qhull.cxx"
+		$File	"qhull.hxx"
+		$File	"qhull_a.hxx"
+		$File	"qhull_geom.cxx"
+		$File	"qhull_geom.hxx"
+		$File	"qhull_geom2.cxx"
+		$File	"qhull_global.cxx"
+		$File	"qhull_io.cxx"
+		$File	"qhull_io.hxx"
+		$File	"qhull_mem.cxx"
+		$File	"qhull_mem.hxx"
+		$File	"qhull_merge.cxx"
+		$File	"qhull_merge.hxx"
+		$File	"qhull_poly.cxx"
+		$File	"qhull_poly.hxx"
+		$File	"qhull_poly2.cxx"
+		$File	"qhull_qset.cxx"
+		$File	"qhull_qset.hxx"
+		$File	"qhull_stat.cxx"
+		$File	"qhull_stat.hxx"
+		$File	"qhull_user.cxx"
+		$File	"qhull_user.hxx"
+	}
+}
